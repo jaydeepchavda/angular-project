@@ -17,11 +17,26 @@ export class Todochart {
 
   profileform = this.fb.group({
     fullName: ['', Validators.required],
-    bio: ['']
+    bio: [''],
+    department:['',Validators.required],
+    experience:['junior'],
+    skills: this.fb.group({
+      angular:[false],
+      aspnet:[false],
+      chemical:[false]
+    }),
+    resume:[null]
   })
   todos = signal<TodoItem[]>([]);
+  onFileChange(event: any){
+    const file = event.target.files[0];
+    this.profileform.patchValue({
+      resume : file
+    })
+  }
   onSubmit(){
-
+    console.log("profile form data ", this.profileform.value)
+    alert("profile form submitted successfullly")   
   }
 
 

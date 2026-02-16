@@ -33,30 +33,37 @@
                 <div class="mb-3">
                     <label class="form-label d-block fw-bold">Experience Level</label>
                     <div class="form-check form-check-inline">
-                        <input type="radio" class="form-check-input" name="control" value="junior" formControlName="experiance">
+                        <input type="radio" class="form-check-input"  value="junior" formControlName="experience">
                         <label  class="form-label">junior</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input type="radio" class="form-check-input" value="senior" formControlName="experiance">
+                        <input type="radio" class="form-check-input" value="senior" formControlName="experience">
                         <label class="form-label">senior</label>
                     </div>
                 </div>
                 <div class="mb-3" formGroupName="skills">
                     <label class="form-label d-block fw-bold">Technical Skills</label>
                     <div class="form-check">
-                        <input type="radio" class="form-check-input" value="Angular" formControlName="angular">
+                        <input type="checkbox" class="form-check-input" value="Angular" formControlName="angular">
                         <label class="form-label">Angular</label>
                     </div>
                     <div class="form-check">
-                        <input type="radio" class="form-check-input" value="asp.net" formControlName="aspnet">
+                        <input type="checkbox" class="form-check-input" value="asp.net" formControlName="aspnet">
                         <label class="form-label">asp.net</label>
                     </div>
                     <div class="form-check">
-                        <input type="radio" class="form-check-input" value="Chemical" formControlName="chemical">
+                        <input type="checkbox" class="form-check-input" value="Chemical" formControlName="chemical">
                         <label class="form-label">Chemical</label>
                     </div>
 
-
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold"> Upload Resume (PDF)</label>
+                    <input type="file" class="form-control" (change)="onFileChange($event)">
+                </div>
+                <div class="mb-3 d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary" (click)="profileform.reset()">Clear Form</button>
+                    <button type="submit" class="btn btn-outline-primary" [disabled]="profileform.invalid">Register Profile</button>
                 </div>
             </form>
         </div>
