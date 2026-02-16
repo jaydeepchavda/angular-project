@@ -1,0 +1,84 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+          <h2 class="text-center fw-bold mb-4">Angular Projects</h2>
+
+
+          <div class="mb-4 text-center">
+            <h5 class="fw-semibold mb-3 ">📝 To-Do List</h5>
+
+            <div class="input-group mb-3 ">
+              <input [(ngModel)]="task" type="text" class="form-control" placeholder="Enter your task" />
+              <button class="btn btn-primary px-4" (click)="addTask()">
+                Add
+              </button>
+            </div>
+          </div>
+
+          <ul class="list-group list-group-flush">
+            @for(task of taskList; track task.id){
+            <li class="list-group-item d-flex align-items-center justify-content-between">
+
+              <div>
+                <span class="badge bg-secondary me-2">
+                  {{ task.id }}
+                </span>
+                <span class="fw-medium">
+                  {{ task.task }}
+                </span>
+              </div>
+
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteTask(task.id)">
+                Delete
+              </button>
+
+            </li>
+            }
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4 mb-4 text-center">
+
+          <h2 class="text-center fw-bold mb-4">Dynamic styling</h2>
+
+          <div [style.backgroundColor]="bgcolor" [style.fontSize.pt]="fontSize" [style.color]="textColor">Hello worlds
+            in dynamic style</div>
+
+
+          <h1 [style.fontSize]="zoom?'50px':'20px'">heading zoom in out </h1>
+
+          <button (click)="zoom=!zoom" class="btn btn-primary">zoom </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4 mb-4 text-center">
+          <h1>Routing in Angular</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

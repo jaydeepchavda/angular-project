@@ -1,0 +1,104 @@
+<div class="container py-5 d-flex align-items-center justify-content-center">
+    <div class="row w-100 justify-content-center g-4">
+        <div class="col-12 col-sm-8 col-md-5 col-lg-8">
+            <div class="card shadow-lg text-center p-4">
+                <h2 class="fw-bold mb-3">API call of product</h2>
+                <div class="mt-2">
+                    @for(product of productList; track product.id){ <div class="card-body border-bottom"> <span
+                            class="text-uppercase text-muted small fw-bold">
+                            {{product.category}}
+                        </span>
+                        <h5 class="card-title my-2 fw-bold text-primary">
+                            {{product.title}}
+                        </h5>
+                        <p class="card-text text-secondary small">
+                            {{product.description}}
+                        </p>
+                        <div class="d-flex justify-content-center gap-5 align-items-center mt-3">
+                            <span class="fs-5 fw-bold text-dark">
+                                {{product.price}}
+                            </span>
+                            <span class="badge bg-warning text-dark">
+                                ★ {{product.rating}}
+                            </span>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-8 col-md-5 col-lg-8">
+            <div class="card shadow-lg text-center p-4">
+                <h2 class="fw-bold mb-3">API call service</h2>
+                <div class="mt-2">
+                    @for(user of users; track user.id){
+                    <div class="card-body border-bottom gap-2">
+                        <span class="text-uppercase text-muted small fw-bold">
+                            {{user.name}}
+                        </span>
+                        <h5 class="card-title my-2 fw-bold text-primary">
+                            {{user.age}}
+                        </h5>
+                        <p class="card-text text-secondary small">
+                            {{user.email}}
+                        </p>
+                        <button class="btn btn-danger mx-2" type="button" (click)="deleteUser(user.id)">Delete</button>
+                        <button class="btn btn-primary" type="button" (click)="selectUser(user.id)">Update User</button>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-8 col-md-6 col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <div class="card-header bg-transparent border-0">
+                    <h2 class="fw-bold text-primary mb-1 text-center">
+                        {{ selectedUser ? 'Update User Details' : 'Register New User' }}
+                    </h2>
+                </div>
+
+                <div class="card-body">
+                    <form #userForm="ngForm" (ngSubmit)="addUser(userForm.value); userForm.reset()">
+
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="name" name="name" [ngModel]="selectedUser?.name"
+                                placeholder="John Doe" required>
+                            <label for="name">User name</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="number" class="form-control" id="age" name="age" [ngModel]="selectedUser?.age"
+                                placeholder="25" required>
+                            <label for="age">Your Age</label>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input type="email" class="form-control" id="email" name="email"
+                                [ngModel]="selectedUser?.email" placeholder="name@example.com" required>
+                            <label for="email">Email Address</label>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            @if(!selectedUser){
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                                Submit
+                            </button>
+                            } @else {
+                            <button type="submit"
+                                class="btn btn-warning btn-lg rounded-pill shadow-sm text-dark fw-bold">
+                                Update User
+                            </button>
+                            <button type="button" class="btn btn-link btn-sm text-secondary"
+                                (click)="selectedUser = undefined">
+                                Cancel Update
+                            </button>
+                            }
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

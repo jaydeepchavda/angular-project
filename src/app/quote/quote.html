@@ -1,0 +1,290 @@
+<div class="container-md py-5">
+    <h1 class="text-center mb-5 fw-bold text-secondary">Quotes System</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-primary">All Quotes</h4>
+                </div>
+                <div class="card-body">
+                    @if (isLoading()) {
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status"></div>
+                    </div>
+                    } @else {
+                    <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Quote</th>
+                                    <th>Author</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (item of quotesList(); track item.id) {
+                                <tr>
+                                    <td>{{ item.id }}</td>
+                                    <td><small>"{{ item.quote }}"</small></td>
+                                    <td><span class="badge bg-light text-dark">{{ item.author }}</span></td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <button class="btn btn-sm btn-outline-info"
+                                                (click)="onEditQuote(item)">Edit</button>
+                                            <button class="btn btn-sm btn-outline-danger" type="button"
+                                                (click)="onDeleteQuote(item.id)">Del</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <div class="card-body mt-5 text-center">
+                <div class="shadow-sm border-1  p-3">
+                    <Button class="btn btn-md btn-outline-primary" (click)="newQuoteForm()">Add New Quote</Button>
+                </div>
+            </div>
+            @if(newQuoteFormVisible()){
+            <div class="card shadow-sm border-2">
+
+                <div class="card-header">
+                    <h4 class="mb-0 text-primary text-center">Add New Quote</h4>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="QuoteFormGroup" class="form"
+                        (ngSubmit)="onAddNewQuoteForm(QuoteFormGroup.value)">
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="quote" formControlName="quote"
+                                placeholder="Enter Quote"> <label for="quote">Enter Your Quote</label>
+                            @if(QuoteFormGroup.invalid && QuoteFormGroup.touched){
+                            <span class="text-danger">Quote is required</span>
+                            }
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="author" formControlName="author"
+                                placeholder="Enter Author">
+                            <label for="author">Enter Your Author</label>
+                            @if(QuoteFormGroup.invalid && QuoteFormGroup.touched){
+                            <span class="text-danger">author is required</span>
+                            }
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-primary " type="button"
+                                (click)="onAddNewQuoteForm(QuoteFormGroup.value)"> Add New Quote</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            }
+
+            @if(editQuoteFormVisible()){
+            <div class="card-body mt-5 text-center">
+                <div class="shadow-sm border-1  p-3">
+                    <h2>Edit Quote</h2>
+                </div>
+            </div>
+            <div class="card shadow-lg border-2 border-dark mt-3 animate__animated animate__fadeIn">
+
+                <div class="card-header bg-primary text-dark">
+                    <h4 class="mb-0 text-center fw-bold">Modifying Quote #{{ editingQuoteId() }}</h4>
+                </div>
+
+                <div class="card-body">
+                    <form [formGroup]="updateQuoteForm" (ngSubmit)="onUpdateSubmit()">
+
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="editQuote" formControlName="quote"
+                                placeholder="Enter Quote">
+                            <label for="editQuote">Update Quote Text</label>
+
+                            @if(updateQuoteForm.get('quote')?.invalid && updateQuoteForm.get('quote')?.touched){
+                            <span class="text-danger small">Quote text is required for update.</span>
+                            }
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="editAuthor" formControlName="author"
+                                placeholder="Enter Author">
+                            <label for="editAuthor">Update Author Name</label>
+
+                            @if(updateQuoteForm.get('author')?.invalid && updateQuoteForm.get('author')?.touched){
+                            <span class="text-danger small">Author name is required.</span>
+                            }
+                        </div>
+
+                        <div class="text-center d-flex justify-content-center gap-3">
+                            <button class="btn btn-outline-primary px-4 fw-bold" type="submit"
+                                [disabled]="updateQuoteForm.invalid || isLoading()">
+                                @if(isLoading()){
+                                <span class="spinner-border spinner-border-sm"></span>
+                                } @else {
+                                Save Changes
+                                }
+                            </button>
+
+                            <button class="btn btn-outline-secondary px-4" type="button" (click)="onCancleButton()">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            }
+        </div>
+        <div class="col-lg-12">
+            @if(isQuoteIdVisibleWithUrl()){
+            <div class="card shadow-sm border-0 text-center">
+                <div class="card-header bg-white py-3">
+                    <h1 class="text-primary">Url Selected Quotes</h1>
+                </div>
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="me-4 text-center">
+                            <span class="text-muted small d-block">ID</span>
+                            <h2 class="fw-bold text-primary">{{ selectedQuoteFromUrl()?.id }}</h2>
+                        </div>
+                        <div>
+                            <h3 class="fst-italic">"{{ selectedQuoteFromUrl()?.quote }}"</h3>
+                            <p class="text-secondary fw-bold">— {{ selectedQuoteFromUrl()?.author }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+<div class="container-md py-5 border-top mt-5">
+    <h1 class="text-center mb-5 fw-bold text-primary underline">Defer practice zone</h1>
+    <div class="row g-4">
+        <div class="col-lg-12">
+            <h5 class="text-muted">
+                <i class="bi bi-cpu">1. Idle Load (default)</i>
+            </h5>
+            @defer(on timer(5s)){
+            @if(isQuoteIdVisibleWithUrl()){
+            <div class="card shadow-sm border-1 text-center">
+                <div class="card-header bg-light">
+                    <h4 class="text-success mb-1">Defer : URL Quote Result</h4>
+                </div>
+                <div class="card-body d-flex justify-content-center align-items-center">
+                    <h2 class="fw-bold text-primary mx-5">{{ selectedQuoteFromUrl()?.id }}</h2>
+                    <h3 class="fst-italic text-outline-primary my-5">{{ selectedQuoteFromUrl()?.quote}}</h3>
+                </div>
+            </div>
+            }
+            }@placeholder {
+            <div class="alert aler-secondary">This card will load when the browser is idle....
+                <h1>This card will appear in 5 seconds.</h1> 
+                <!-- we can place app-component here -->
+            </div>
+            }@loading (minimum 2s){
+            <div class="text-center p-3">
+                <p class="text-primary">Loading Component chunks......</p>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="container mt-5 py-5 border-top">
+    <h1 class="text-center fw-bold mb-4 text-primary">The Ultimate Defer Trigger Guide </h1>
+    <div class="row g-4 text-center">
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light">
+                <h2 class="fw-semibold"><strong>1. On Idle </strong>(Default)</h2>
+                <!-- we can place app-component here -->
+
+                @defer {
+                <div class="alert alert-success">Loaded becuase the browser was bored!</div>
+                }@placeholder {
+                <div class="text-muted">waiting for browser for idle time ...</div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light">
+                <h2><strong> 2. On Viewport</strong>  </h2>
+                @defer (on viewport) {
+                    <div class="alert alert-primary">This appeared because user scrolled to this portion .....</div>
+                }@placeholder {
+                    <div class="text-muted">Scroll me into full view to load</div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light">
+                <h2><strong>3. On interaction</strong></h2>
+                <!-- we can place app-component here -->
+
+                @defer (on interaction ) {
+                    <div class="alert alert-danger">Loaded because you clicked Button trigger....</div>
+                } @placeholder {
+                    <button class="btn btn-sm btn-outline-primary ">Click this button placeholder to show content</button>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light">
+                <h2><strong>4. On Hover</strong></h2>
+                <!-- we can place app-component here -->
+
+                @defer(on hover){
+                    <div class="alert alert-info">Loaded because you hover .....</div>
+                }@placeholder {
+                    <div class="p-2 border border-info border-dashed">
+                        Move mouse over this box
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light">
+                <h1><strong>5. On Timer</strong></h1>
+                <!-- we can place app-component here -->
+
+                @defer(on timer(5s)){
+                    <div class="alert alert-dark">5 seconds are up!</div>
+                } @placeholder {
+                    <div class="spinner-grow spinner-grow-sm"></div>waiting for clock .......
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-3 border rounded bg-light">
+                <h2><strong>6. when Condition</strong></h2>
+                <!-- we can place app-component here -->
+
+                @defer(when !isLoading()){
+                    <div class="alert alert-danger">Loaded because when condition isLoading is False.....</div>
+                }@placeholder {
+                    <div class="text-muted">Waiting for API to Finish......</div>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="p-3 border rounded bg-light">
+                <h2><strong>7. Combining Triggers</strong></h2>
+                <!-- we can place app-component here -->
+
+                @defer(on interaction; on timer(15s)){
+                    <div class="alert alert-danger">
+                        This is loading bacause of the interaction or you wait for 15 second
+                    </div>
+                }@placeholder {
+                    <button class="btn btn-sm btn-outline-primary">Click to Load Now, or wait for 15 seconds</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

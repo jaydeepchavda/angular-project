@@ -1,0 +1,127 @@
+<h1>this is events page</h1>
+
+<button class="btn btn-dark mb-4" name="login" (click)="handleEvent($event)">Click me</button>
+
+<div class="bg-danger text-white p-3" (mouseenter)="handleClickDiv($event)">
+    this is div
+</div>
+<br>
+<div class="bg-primary p-3" (mouseleave)="handleClickDiv($event)">
+    this is div
+</div>
+<br>
+
+<div class="bg-white text-white p-3">
+    <input type="text" name="user" (input)="handleInputDiv($event)" (focus)="handleInputDiv($event)"
+        (blur)="handleInputDiv($event)">
+</div>
+
+
+<div class="inputfield mt-3 text-center">
+    <h1 class="mb-3">Get and Set input field value</h1>
+    <h2>User name is: {{displayName}}</h2>
+    <br>
+    <br>
+    <input type="mb-2 text" value="{{name}}" (input)="getName($event)" placeholder="Enter User Name">
+
+    <br>
+    <br>
+    <button (click)="showName()" class="btn btn-primary mx-2">Get Name</button>
+    <button (click)="SetName()" class="btn btn-primary">Set Name</button>
+
+
+    <hr>
+
+    <h3>if else | control flow</h3>
+
+    <button (click)="hide()" class="btn btn-primary mx-2">Hide Div</button>
+    <button (click)="show()" class="btn btn-danger mx-2 ">Show Div</button>
+    @if(display){
+    <div style="width: 1200px; height:200px; background-color:red;" class="text-center mt-2">
+
+    </div>
+    }
+
+    <hr>
+
+    <button class="btn btn-secondary mb-2" (click)="toggleDiv()">{{ toggleDivValue ? 'Show Blue div' : 'Show G old
+        div'}}</button>
+    @if(toggleDivValue){
+    <div style="width: 1200px; height: 250px; background-color: gold;">
+    </div>
+    }
+    @else{
+    <div style="width: 1200px; height: 250px; background-color:aqua;">
+    </div>
+    }
+
+
+    <h1>switch case</h1>
+    <button class="btn btn-danger mx-2" (click)="handleColor('red')">red</button>
+    <button class="btn mx-2" style="background-color: green; color: white;"
+        (click)="handleColor('green')">green</button>
+    <button class="btn btn-primary mx-2" (click)="handleColor('blue')">blue</button>
+    <button class="btn  mx-2 " style="background-color: darkmagenta; color: white;"
+        (click)="handleColor('pink')">pink</button>
+    <button class="btn btn-dark mx-2" (click)="handleColor('black')">black</button>
+
+
+    <br>
+    <br>
+    <input type="text" placeholder="Enter Color" (input)="changeColor($event)" value="{{color}}">
+    <br>
+
+    @switch(color){
+        @case('red'){
+        <div style="background-color: red; color: white; margin-top: 20px;">red color</div>
+        }
+        @case('green'){
+        <div style="background-color: green; color: white; margin-top: 20px">green color</div>
+        }
+        @case('blue'){
+        <div style="background-color: blue; color: white; margin-top: 20px">blue color</div>
+        }
+        @case('pink'){
+        <div style="background-color: rgb(122, 5, 107); color: white;    margin-top: 20px">pink color</div>
+        }
+        @default{
+        <div style="background-color: black; color: white; margin-top: 20px">no color match</div>
+        }
+
+    }
+
+
+    <hr>
+
+    <br>
+    <br>
+    <h1>Email : {{email}}</h1>
+
+    <input type="text" value="{{email}}" placeholder="Enter your Email" #emailField>
+    <div class="m-4">
+        <button class="btn btn-primary mx-2" (click)="getEmail(emailField.value)">Get Email</button>
+        <button class="btn btn-secondary  mx-2 mb-2" (click)="setEmail()">set Email</button>
+    </div>
+
+    <br>
+    <hr>
+
+    <hr>    
+    <br>
+        @for(user of users; track user ){
+            <h5>{{user}}</h5>
+        }
+        <br>    
+
+        @for(student of students; track student;let id=$index){
+            <h3>{{id+1}}</h3>
+            <h3>{{student.name}}</h3>
+            <h4>{{student.age}}</h4>
+            <h5>{{student.email}}</h5>
+            <button (click)="getNameHere(student.name)">get name here</button>
+        }
+        <div> <h1> {{nameHere}}</h1></div>
+    <br>
+
+    <br>
+</div>

@@ -1,0 +1,250 @@
+<div class="container-fluid py-5 d-flex align-items-center justify-content-center">
+    <div class="row w-100 justify-content-center g-4">
+        <div class="col-12 col-sm-8 col-md-8 col-lg-12">
+            <div class="card shadow-lg text-center p-4">
+                <div class="card-body">
+                    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                        <h2 class="fw-bold mb-3">Carts Project</h2>
+                        <div class="mt-2 first-section">
+                            <h3>Locate Cart</h3>
+                            <div class="form-floating mb-4">
+                                <input class="form-control" id="cartId" type="text" formControlName="cartId"
+                                    placeholder="Enter Cart Id">
+                                <label for="CartId">Enter Card id</label>
+                            </div>
+
+                            <button type="button" class="btn btn-primary" (click)="onFetchCart()">Get Cart</button>
+                        </div>
+                        @if(isDataLoaded() && cartData()){
+                        <div class="card shadow p-4 m-4 border rounded-2">
+                            <h3 class="text-primary">Cart #{{cartData().id}} Overview</h3>
+                            <div class="mt-2 text-start">
+                                <label class="fw-bold">Select Category</label>
+                                <select class="form-select" formControlName="category" (change)="onCategoryChange()">
+                                    <option value="">-- Choose Category --</option>
+                                    <option value="sports">Sports Accessories</option>
+                                    <option value="electronics">Smartphones</option>
+                                </select>
+                            </div>
+                        </div>
+                        }
+                        @if(isCategorySelected()){
+                        <div class="card shadow p-4 m-4 border rounded-2">
+                            <h3 class="text-success">Items for {{ form.get('category')?.value }}</h3>
+
+                            <div class="table-responsive mt-3">
+                                <table class="table table-bordered align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th>Qty</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for(product of cartData().products; track product.id){
+                                        <tr>
+
+                                            <td class="text-start">
+                                                <img [src]="product.thumbnail" width="30" class="me-2">
+                                                {{product.title}}
+                                            </td>
+                                            <td>${{product.price}}</td>
+                                            <td>{{product.quantity}}</td>
+                                            <td>${{product.total}}</td>
+                                            <td><button type="button"  class="btn btn-outline-danger" (click)="onDeleteProduct(product.id)">Delete Product</button></td>
+                                        </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-start">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" formControlName="isConfirmed"
+                                    id="confirm">
+                                <label class="form-check-label" for="confirm">I confirm these items are correct</label>
+                            </div>
+                            <input type="text" class="form-control" formControlName="adminNote"
+                                placeholder="Add a note...">
+                        </div>
+                        <button class="btn btn-primary mt-2">Submit</button>
+                        }
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-8 col-md-8 col-lg-12">
+            <div class="card shadow-lg p-4">
+                <div class="card-body">
+                    <h3 class="fw-bold text-primary mb-3">Project : Populate data in dropdown</h3>
+                    <div>
+
+                        <form [formGroup]="recipeForm" class="form">
+                            <div class="form-floating mb-3">
+                                <div class="mb-3 mt-3 text-start">
+                                    <label class="fw-bold mb-2">Pick a Recipe to see details:</label>
+                                    <select class="form-select" formControlName="recipeName"
+                                        (change)="onRecipeSelect()">
+                                        <option value="">-- Select a Recipe --</option>
+                                        @for (recipe of recipes(); track recipe.id) {
+                                        <option [value]="recipe.name">{{recipe.name}}</option>
+                                        }
+                                    </select>
+                                </div>
+                                @if(selectedRecipe()){
+                                <div
+                                    class="mt-4 p-3 border rounded bg-light text-start animate__animated animate__fadeIn d-flex justify-content-evenly">
+                                    <div class="image">
+                                        <img [src]="selectedRecipe()?.image" width="200" height="200">
+                                    </div>
+                                    <div>
+                                        <h3 class="text-success">{{selectedRecipe()?.name}}</h3>
+                                        <p><strong>Cuisine : </strong>{{selectedRecipe()?.cuisine}}</p>
+                                        <p><strong>Difficulty : </strong>{{selectedRecipe()?.difficulty}}</p>
+                                        <p><strong>Calories : </strong>{{selectedRecipe()?.caloriesPerServing}} per
+                                            serving</p>
+                                        <p><strong>Cooking time : </strong>{{selectedRecipe()?.cookTimeMinutes}}</p>
+                                        <p><strong>Meal Type : </strong>{{selectedRecipe()?.mealType}}</p>
+
+
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-12 col-sm-8 col-md-8 col-lg-12">
+            <div class="card shadow-lg p-4">
+                <div class="card-body">
+                    <h3 class="fw-bold text-primary mb-3">Project : Product get and post apis</h3>
+                    <div>
+                        <form [formGroup]="productDetailsForm" class="form">
+                            <div class="form-floating mb-3">
+                                <div class="mb-3 mt-3 text-start">
+                                    <label class="fw-bold mb-2">
+                                        Select id of the product
+                                    </label>
+                                    <select name="formSelect" id="" class="form-select mb-3" formControlName="id"
+                                        (change)="onProductSelectChange()">
+                                        <option value="">--Choose options--</option>
+                                        @for(product of productList(); track product.id){
+                                        <option [value]="product.id">{{product.title}}</option>
+                                        }
+                                    </select>
+                                </div>
+                                @if(selectedProduct()){
+                                <div
+                                    class="mt-4 p-3 border rounded bg-light text-start animate__animated animate__fadeIn d-flex justify-content-evenly">
+                                    <div class="image">
+                                        <img [src]="selectedProduct()?.thumbnail" width="200" height="200">
+                                    </div>
+                                    <div>
+                                        <h2 class="text-start fw-semibold text-primary">{{ selectedProduct()?.title }}
+                                        </h2>
+                                        <span class="mb-2">{{ selectedProduct()?.category }}</span>
+
+                                        <p class="text-muted">{{ selectedProduct()?.description }}</p>
+
+                                        <h3 class="text-success fw-bold">${{ selectedProduct()?.price }}</h3>
+                                    </div>
+                                </div>
+                                }
+                            </div>
+                        </form>
+                    </div>
+                    <div class=" m-2 text-center">
+                        <button class="btn btn-outline-primary" (click)="addProductVisible()">{{ productFormVisible() ?
+                            'Hide Product Form' : 'Add New Product' }}</button>
+                    </div>
+
+                    @if(productFormVisible()){
+                    <div class="card shadow-lg p-4 mt-4 border-primary">
+                        <h3 class="text-primary fw-bold">Add New Product</h3>
+                        <form [formGroup]="addProductForm" class="form"
+                            (ngSubmit)="addProductFormPost(addProductForm.value)">
+                            <div class="form-floating mb-3">
+                                <div class="mb-3 mt-3 text-start">
+                                    <label for="title" class="form-label fw-bold">Product Title</label>
+                                    <input type="text" formControlName="title" class="form-control" id="title">
+                                </div>
+
+                                <div class="mb-3 mt-3 text-start">
+                                    <label for="title" class="form-label fw-bold">Product Price ($)</label>
+                                    <input type="text" formControlName="price" class="form-control" id="title">
+                                </div>
+
+                                <div class="mb-3 mt-3 text-start">
+                                    <label for="title" class="form-label fw-bold">Product Category</label>
+                                    <select name="category" formControlName="category" class="form-select" id="">
+                                        <option value="">--- select Category ---</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="groceries">Groceries</option>
+                                        <option value="beauty">Electronics</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="mb-3 mt-3 text-start">
+                                    <label for="title" class="form-label">Product description</label>
+                                    <input type="text" formControlName="description" class="form-control"
+                                        id="description">
+                                </div>
+                                <div class="text-end">
+                                    <button type="submit" [disabled]="addProductForm.invalid"
+                                        class="btn btn-primary px-5">Add Product</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    }
+                    <div class="text-center">
+                        <button class="btn  btn-outline-primary m-3 " (click)="patchEditForm(selectedProduct()!)">Edit Product</button>
+                    </div>
+                    <div>
+
+                        @if (editingProductId()) {
+                        <div class="card p-4 border-warning shadow">
+                            <h4 class="text-warning">Editing Product ID: {{ editingProductId() }}</h4>
+
+                            <form [formGroup]="updateProductForm" (ngSubmit)="onUpdateSubmit()">
+                                <div class="mb-3">
+                                    <label>Title</label>
+                                    <input type="text" class="form-control" formControlName="title">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label>Price</label>
+                                    <input type="number" class="form-control" formControlName="price">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label>Category</label>
+                                    <input type="text" class="form-control" formControlName="category">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label>Description</label>
+                                    <textarea class="form-control" formControlName="description"></textarea>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    
+                                   <button type='submit' class="btn btn-warning" [disabled]="updateProductForm.invalid">Update Product</button>
+                                   <button type='button' class="btn btn-secondary" (click)="editingProductId.set(null)">cancle</button>
+
+                                </div>
+                            </form>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+<div class="mt-3 text-center">
+    <h1>signal basics</h1>
+
+    <div>
+        <h2>{{count()}}</h2>
+        <h2>{{x}}</h2>
+        <br>
+        <button class="btn btn-dark mx-2" (click)="updateSignal()">Increase Signal value</button>
+
+        <button class="btn btn-secondary" (click)="updateValue()">Increase property value</button>
+    </div>
+
+    <button class="btn btn-primary mx-2 mt-3 mb-2" (click)="count.set(count()+1)">Increment</button>
+    <h3>{{count()}}</h3>
+
+    <button class="btn btn-primary mx-2 mt-2" (click)="count.set(count()-1)">decrement</button>
+
+
+    <br>
+    <br>
+    <hr>
+    <h1>{{data()}}</h1>
+    <h2>{{dataComp()}}</h2>
+    <button class="btn btn-secondary" (click)="updateSignalStr()">update</button>
+    <br>
+    <hr>
+
+    <h1>computed signals</h1>
+    <h3>first value is : {{c()}}</h3>
+    <h3>second value is : {{d()}}</h3>
+    <button class="btn btn-primary" (click)="showValues()">Computed signal value</button>
+
+
+    <br>
+    <hr>
+    <!-- <div>
+        <h1>c value is : {{c()}}</h1>
+        <h1>A value is (computed) : {{a()}}</h1>
+
+        <button class="btn btn-danger" (click)="updateA()">
+            update A
+        </button>
+    </div> -->
+
+
+
+    <div class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6 mb-5">
+                <div class="card border shadow-sm mb-5">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-semibold mb-3">Angular effects</h5>
+                        <h1>{{userName()}}</h1>
+
+                        <button class="btn btn-primary" (click)="userName.set('rahul')"> update Username</button>
+
+                        <button class="btn btn-dark m-2" (click)="displayToggle()"> Toggle card</button>
+                        <h3>{{displayCount()}}</h3>
+                        @if(displayFunctinality){
+                        <div>
+                            <h1 class="bg-primary">Card Functionality hide show </h1>
+                        </div>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="container ">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6 mb-5">
+                <div class="card border shadow-sm mb-5">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-semibold mb-3">for loop contextual variables</h5>
+                       
+                        <div class="bg-w">
+                            @for(user of users; track user; let i = $index){
+                                @if($first || $last){
+                                    <h3 class="bg-danger">this is our {{i + 1}} : {{user}}</h3>
+                                }
+                                @else{
+                                    <h3 class="bg-primary">this is our {{i + 1}} : {{user}}</h3>
+
+                                }
+                            }
+                            @empty(){
+                                <h1>no record found</h1>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="container ">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6 mb-5">
+                <div class="card border shadow-sm mb-5">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-semibold mb-3">for loop contextual variables</h5>
+                       
+                        <div class="">
+                            <h1>Two way binding </h1>
+                            <div class="mt-2">
+                                <input [(ngModel)]="name" type="text" placeholder="enter your name">
+
+                                <h1>{{name}}</h1>
+                            </div>
+                            
+                        </div>
+                    </div>  
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

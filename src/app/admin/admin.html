@@ -1,0 +1,28 @@
+<div class="container py-5 d-flex align-items-center justify-content-center">
+    <div class="row w-100 justify-content-center g-4">
+        <div class="col-12 col-sm-8 col-md-5 col-lg-8">
+            <div class="card shadow-lg text-center p-4">
+                <div class="card-body">
+                    <h2 class="fw-bold mb-3">Admin Work here</h2>
+                    <h2 class="fw-bold mb-3">Lazy Loading Demo</h2>
+                    <div class="mt-5 d-flex justify-content-between align-item-center ">
+                        <h5 class="mb-2 card-title mb-0">
+                            {{adminName}}
+                        </h5>
+                        @if (isSuperAdmin){
+                        <span class="badge bg-danger text-uppercase mb-0">Super Admin</span>
+                        <p class="text-muted small mt-2 mb-0">Last Active : {{lastLogin}}</p>
+                        } @else{
+                        <p class="badge bg-primary text-uppercase mb-0"> admin</p>
+                        <p class="text-muted small mt-2 mb-0">Last Active : {{lastLogin}}</p>
+                        }
+
+                    </div>
+                    <button class="btn btn-outline-warning mt-3" (click)="toggleRole()">Toggle role</button>
+                    <button class="btn btn-outline-warning mt-3 ms-2 " (click)="logout()">LogOut</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,250 @@
+<div class="container py-5 d-flex justify-content-center">
+
+    <div class="col-12 col-sm-8 col-md-6">
+
+        <div class="card shadow-lg border-0 text-center p-4 mb-4">
+
+            <h2 class="fw-bold mb-3">Users Details</h2>
+
+            <h5 class="text-primary fw-semibold">
+                {{userId}} : Hello {{name}} Welcome
+            </h5>
+
+        </div>
+
+        <div class="card shadow-lg border-0 p-4">
+
+            <h4 class="fw-bold text-center mb-3">Forms in Angular</h4>
+
+            <form>
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Enter name" [formControl]="username">
+                </div>
+
+                <div class="mb-3">
+                    <input type="password" class="form-control" placeholder="Enter password" [formControl]="password">
+                </div>
+
+                <div class="d-grid">
+                    <button class="btn btn-outline-primary">
+                        Submit
+                    </button>
+                </div>
+
+            </form>
+
+            <button (click)="displayValue()" class="btn btn-outline-primary m-2">toggle display</button>
+            <button (click)="setValue()" class="btn btn-outline-primary m-2">set Values</button>
+
+            @if(display){
+            <h3>
+                {{username.value}}
+            </h3>
+            <h4>
+                {{password.value}}
+            </h4>
+            }
+
+
+        </div>
+        <div class="card shadow-lg border-0 p-4 mt-4">
+
+            <h4 class="fw-bold text-center mb-3">Forms grouping in reactive forms in Angular</h4>
+
+            <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Enter your name" formControlName="usernameG">
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Enter your password"
+                        formControlName="passwordG">
+                </div>
+                <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Enter your email" formControlName="emailG">
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button class="btn btn-outline-secondary">
+                        Submit
+                    </button>
+                    <button class="btn btn-outline-secondary m-2" type="button" (click)="setValuesform()">
+                        Set values
+                    </button>
+                </div>
+
+            </form>
+
+            <div>
+                <h1>{{profileForm.value.usernameG }}</h1>
+                <h1>{{profileForm.value.passwordG }}</h1>
+                <h1>{{profileForm.value.emailG }}</h1>
+            </div>
+
+
+
+        </div>
+
+        <div class="card shadow-lg border-0 p-4 mt-4">
+
+            <h4 class="fw-bold text-center mb-3">Form Validation important in angular </h4>
+            <form [formGroup]="profileFormValidate" (ngSubmit)="onSubmitValidate()">
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Enter your username"
+                        formControlName="userNamevalidate">
+                    @if (usernameVal?.hasError('required')) {
+                    <span class="text-danger">Please Enter your name .</span>
+                    }
+                    @if(usernameVal?.invalid && (usernameVal?.dirty || usernameVal?.touched)){
+                    <span class="text-danger">Please Enter valid name</span>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" class="form-control" placeholder="Enter your password"
+                        formControlName="passwordValidate">
+                    @if (passwordVal?.hasError('required')) {
+                    <span class="text-danger">Please Enter your password .</span>
+                    }
+                    @if(passwordVal?.invalid && (passwordVal?.dirty || passwordVal?.touched)){
+                    <span class="text-danger">Please Enter valid password</span>
+                    }
+                </div>
+                <div class="mb-3">
+                    <input type="email" class="form-control" placeholder="Enter your email"
+                        formControlName="emailValidate">
+                    @if (emailVal?.hasError('required')) {
+                    <span class="text-danger">Please Enter your email .</span>
+                    }
+                    @if(emailVal?.invalid && (emailVal?.dirty || emailVal?.touched)){
+                    <span class="text-danger">Please Enter valid email</span>
+                    }
+
+                </div>
+
+                <div class="d-grid mb-3">
+                    <button class="btn btn-outline-danger" [disabled]="profileFormValidate.invalid">
+                        Submit
+                    </button>
+                    <!-- <button class="btn btn-outline-primary m-2" type="button" (click)="setValuesform()">
+                        Set values
+                    </button> -->
+                </div>
+
+            </form>
+        </div>
+
+        <div class="card p-4 shadow-sm">
+            <form #userForm="ngForm" (ngSubmit)="addDetails(userForm.value)">
+
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="nameTemp" ngModel required #n="ngModel" class="form-control"
+                        [class.is-invalid]="n.invalid && n.touched">
+
+                    @if (n.invalid && n.touched) {
+                    <small class="text-danger">Name is required</small>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="emailTemp" ngModel required email #e="ngModel" class="form-control"
+                        [class.is-invalid]="e.invalid && e.touched">
+
+                    @if (e.invalid && e.touched) {
+                    <small class="text-danger">Enter a valid email</small>
+                    }
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="passwordTemp" ngModel required minlength="5" #p="ngModel"
+                        class="form-control" [class.is-invalid]="p.invalid && p.touched">
+
+                    @if (p.invalid && p.touched) {
+                    <small class="text-danger">Password must be 5+ characters</small>
+                    }
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" [disabled]="userForm.invalid">
+                    Submit Data
+                </button>
+
+            </form>
+        </div>
+
+        <div class="text-center mt-3">
+            <p>Result: {{ userDetails }}</p>
+        </div>
+
+
+        <div>
+            <h3 class="text-center p-4"> parent  to child data passing in angular </h3>
+            <h1 class="fw-semibold text-danger text-center mt-4 mb-3">
+                pass data to child component
+            </h1>
+        </div>
+
+        <div class="card shadow-lg border-0 p-4 mt-4 text-center">
+
+            <h4 class="fw-bold text-center mb-3">Parent component</h4>
+            <div>
+                <app-new-user [user]="NewUserName" city="Ahmedabad" />
+
+                <div>
+                    <select #selectedUser (change)="onUserChange(selectedUser.value)" class="form-control">
+                        <option value="jaydeed">Jaydip</option>
+                        <option value="peter">Peter</option>
+                        <option value="krish">Krish</option>
+                        <option value="Preet">Preet</option>
+                        <option value="neha">neha</option>
+
+                    </select>
+                </div>
+            </div>
+
+        </div>
+        <div class="card-lg shadow-lg border-0 p-4 mt-4 text-center">
+            <h1 class="fw-bold text-primary text-center mt-4 mb-3">
+                Reuse Component and passing data in array Format
+            </h1>
+            <h1 class="display-6 fw-bold text-primary mt-2 mb-4">
+                Component Data Transfer
+            </h1>
+
+            <div class="bg-light rounded-4 border p-4 shadow-sm mx-auto" >
+                <h5 class="text-semibold mb-3 border-bottom pb-2">
+                    Users data in array format
+                </h5>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    @for(user of users;track user){
+
+                        <div class="fw-bold  bg-white text-dark border p-4 rounded-3 shadow-sm">
+                           username is :  {{user}}
+                           <app-login [user]="user" />
+                        </div>
+                       
+                    }
+                </div>
+            </div>
+
+        </div>
+        <div class="card-lg shadow-lg border-0 p-4 mt-4 text-center">
+            <h1 class="fw-semibold text-primary text-center mt-4 mb-3">
+                Data passing in angular 
+            </h1>
+            <h1 class="display-6 fw-bold text-primary mt-2 mb-4">
+                Child to Parant component
+            </h1>
+            <div class="bg-light rounded-4 border p-4 shadow-sm mx-auto" >
+                
+            </div>
+        </div>
+    </div>
+
+</div>

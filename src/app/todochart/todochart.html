@@ -1,0 +1,123 @@
+
+
+
+<!-- new features  -->
+ <div class="container py-5">
+    <div class="card shadow border-0">
+        <div class="card-header  text-center py-3">
+            <h3 class="text-primary text center">Complete Professional Profile</h3>
+        </div>
+        <div class="card-body p-4">
+            <form [formGroup]="profileform" (ngSubmit)="onSubmit()">
+
+                <div class="mb-3">
+                    <label for="fullname" class="form-label">Enter Your FullName</label>
+                    <input type="text" class="form-control" id="fullname" formControlName="fulname" placeholder="e.g. john Droy">
+                </div>
+                <div class="mb-3">
+                    <label for="bio" class="form-label">Professional  Bio</label>
+                    <textarea class="form-control" formControlName="bio" id="bio" rows="3" placeholder="Tell about your self" ></textArea>
+                </div>
+                <div class="mb-3">
+                    <label for="department" class="form-label fw-bold">Department</label>
+                    <select formControlName="department" class="form-control" id="">
+                        <option value="">Select Department</option>
+                        <option value="IT">Software Developer</option>
+                        <option value="DevOps">Cloud & Operations</option>
+                        <option value="HR">HR</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Chem">Chem</option>
+                        <option value="Intern">Intern</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label d-block fw-bold">Experience Level</label>
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" name="control" value="junior" formControlName="experiance">
+                        <label  class="form-label">junior</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" value="senior" formControlName="experiance">
+                        <label class="form-label">senior</label>
+                    </div>
+                </div>
+                <div class="mb-3" formGroupName="skills">
+                    <label class="form-label d-block fw-bold">Technical Skills</label>
+                    <div class="form-check">
+                        <input type="radio" class="form-check-input" value="Angular" formControlName="angular">
+                        <label class="form-label">Angular</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" class="form-check-input" value="asp.net" formControlName="aspnet">
+                        <label class="form-label">asp.net</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="radio" class="form-check-input" value="Chemical" formControlName="chemical">
+                        <label class="form-label">Chemical</label>
+                    </div>
+
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- ////////////////////////////////////// -->
+ <div class="container-fluid py-5 bg-light">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow border-0 p-4 sticky-top mt-2">
+                <h1 class="fw-bold mb-4">task efficiancy </h1>
+                <canvas baseChart [data]="doughnutChartData" [type]="'doughnut'">
+                    <div class="mt-4 text-center">
+                        <p>visualizing {{todos().length}} Total tasks</p>
+                    </div>
+                </canvas>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow border-0 p-4 sticky-top mt-2">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 text-primary fw-bold">Service mainatance logs(Todos)</h4>
+                </div>
+                <div class="list-group list-group-flush ">
+                    @for(item of todos(); track item.id){
+                    <div class="list-group-item d-flex justify-content-between align-items-center p-3">
+                        <div>
+                            <input type="checkbox" [checked]="item.completed" (change)="onToggle(item)"
+                                class="form-chech-input me-3">
+                            <span [class.text-decoration-line-through]="item.completed">
+                                {{ item.todo }}
+                            </span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" (click)="onDelete(item.id)">
+                            <i class="bi bi-trash">Delete</i>
+                        </button>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+<p>user-lc works!</p>
+<h1>{{name}}</h1>
+
+<app-admin
+  [adminName]="name"
+  [isSuperAdmin]="isMaster"
+  [lastLogin]="lastSeen"
+  (logOutEvent)="onLogout()"
+  (toggleRoleEvent)="onRoleChange($event)">
+</app-admin>

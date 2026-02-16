@@ -1,0 +1,85 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm py-3">
+  <div class="container-fluid px-4">
+
+    <a class="navbar-brand fw-bold text-primary" routerLink="/dashboard">
+      Super App
+    </a>
+
+    <div class="collapse navbar-collapse justify-content-center">
+      <ul class="navbar-nav gap-3">
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="/dashboard"
+            routerLinkActive="active">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="//users/1/jaydeep"
+            routerLinkActive="active">Users</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="/events" routerLinkActive="active">Events</a>
+        </li>
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="/signals" routerLinkActive="active">Signals</a>
+        </li>
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="/projects" routerLinkActive="active">Projects</a>
+        </li>
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="/carts" routerLinkActive="active">Carts</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="/quote" routerLinkActive="active">quote</a></li>
+        <li class="nav-item"><a class="nav-link fw-medium" routerLink="/chart" routerLinkActive="active">Analysis</a>
+        </li>
+
+      </ul>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-outline-dark btn-sm d-none d-sm-block">
+        Search
+      </button>
+
+      <button class="btn btn-light border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title fw-bold" id="offcanvasNavbarLabel">Menu</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3 gap-2">
+      <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/login" data-bs-dismiss="offcanvas">Login</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/profile"
+          data-bs-dismiss="offcanvas">Profile</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/counter"
+          data-bs-dismiss="offcanvas">Counter</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/pipes" data-bs-dismiss="offcanvas">Pipes</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/usersLC" data-bs-dismiss="offcanvas">User
+          LifeCycle</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/items" data-bs-dismiss="offcanvas">Product
+          API</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/admin" data-bs-dismiss="offcanvas">Admin</a>
+      </li>
+        <li class="nav-item">
+        <a class="nav-link fw-semibold p-3 bg-light rounded" routerLink="/todoChart" data-bs-dismiss="offcanvas">TodoChart</a>
+      </li>
+      <hr>
+      <p class="text-muted  px-3">Quick Links</p>
+      <li class="nav-item"><a class="nav-link px-3 text-primary" routerLink="/dashboard"
+          data-bs-dismiss="offcanvas">Home</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <router-outlet></router-outlet>
+</div>
