@@ -36,7 +36,8 @@ export class Todochart {
   }
   onSubmit(){
     console.log("profile form data ", this.profileform.value)
-    alert("profile form submitted successfullly")   
+    alert("profile form submitted successfullly")
+    this.profileform.reset()   
   }
 
 

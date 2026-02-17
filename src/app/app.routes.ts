@@ -53,8 +53,8 @@ export const routes: Routes = [
   {path:'carts',loadComponent:()=>import('./carts/carts').then((c)=>c.Carts)},
   {path:'quote',loadComponent:()=>import('./quote/quote').then((c)=>c.QuotesComponent)},
   {path:'chart',loadComponent:()=>import('./chart/chart').then((c)=>c.ChartComponent)},
-  {path:'todoChart',loadComponent:()=>import('./todochart/todochart').then((c)=>c.Todochart)},
-
+  {path:'todochart',loadComponent:()=>import('./todochart/todochart').then((c)=>c.Todochart)},
+  {path:'incident-reports',loadComponent:()=>import('./incident-reports/incident-reports').then((c)=>c.IncidentReports)},
   
 
 
