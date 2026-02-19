@@ -17,3 +17,12 @@ export interface incidentPostResponse{
     skip:number;
     limit:number;
 }
+
+export interface incidentCreatePost{
+    title: string;
+    body: string;
+    tags: string[];
+    userId: number;
+
+    
+}
