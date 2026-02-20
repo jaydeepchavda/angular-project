@@ -56,7 +56,7 @@ export const routes: Routes = [
   {path:'todochart',loadComponent:()=>import('./todochart/todochart').then((c)=>c.Todochart)},
   {path:'incident-reports',loadComponent:()=>import('./incident-reports/incident-reports').then((c)=>c.IncidentReports)},
   
-
+  {path: 'newLoginOrders',loadComponent:()=>import('./new-login-orders/new-login-orders').then((c)=>c.NewLoginOrders)},
 
 
 

@@ -77,6 +77,7 @@ export class IncidentReports {
   onDeletePost(id: number) {
 
   }
+
   onLike(post: any) {
 
   }
