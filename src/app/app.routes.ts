@@ -15,6 +15,11 @@ import { Admin } from './admin/admin';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  // routes main module0
+  {
+    path: 'lims/echem',
+    loadChildren: () => import('./modules/echem/echem-module').then(m => m.EchemModule)
+  },
 
   // { path: 'dashboard', component: Dashboard },
   {path:'dashboard',loadComponent:()=>import('./dashboard/dashboard').then((c)=>c.Dashboard)},

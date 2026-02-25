@@ -11,28 +11,16 @@ import { RouterLink } from '@angular/router';
 })
 export class NewLoginOrders {
   private fb = inject(FormBuilder);
-
   orderForm = this.fb.group({
-
     orderId: ['R1414'],
-
     orderDate: ['2/19/2026 3:55:44 AM'],
-
-
     priority: ['10 Bus. Days'],
-
-
     poNumber: ['yes'],
-
     poValue: ['123'],
     comments: [''],
-
-
     testComment: ['100-124 Glen Cove Rd. Sample Pick up supported by'],
-
     customerId: ['110G01--wayne--Hicksville--NY', Validators.required],
     customerName: ['Wayne'],
-
     invoiceTypes: this.fb.group({
       basic: [true],
       details: [false],
@@ -92,9 +80,7 @@ export class NewLoginOrders {
       NJDKQP:[true]
     }),
     dataProcessTypes:['regular']
-
   });
-
 
   PriorityList: string[] = [
     '10 Bus. Days',
@@ -114,6 +100,7 @@ export class NewLoginOrders {
     'Kevin Kleaka',
     'testing',
   ]
+
   projectIdList: string[] = [
     '45279',
     '100-124 Glen Cove Road',
@@ -142,6 +129,7 @@ export class NewLoginOrders {
     'Criteria B',
     'Criteria C'
   ]
+
   dataTypesList: string [] =[
     'Analytical summary 1',
     'Analytical summary 2',
@@ -151,12 +139,10 @@ export class NewLoginOrders {
     "Level 3",
     "Level 4",
     "NYS ASP A",
-    "NYS ASP B",
-    
+    "NYS ASP B",   
   ]
 
   onSubmit() {
-    
     console.log(this.orderForm.getRawValue());
   }
 }
