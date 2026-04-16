@@ -9,6 +9,7 @@ export interface QuoteResponse {
   total: number;
   skip: number;
   limit: number;
+  authorSize: number;
 }
 
 // For POST: We don't send the ID
